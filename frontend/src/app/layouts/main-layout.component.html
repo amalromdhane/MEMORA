@@ -1,0 +1,21 @@
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a routerLink="/" class="brand" aria-label="HUMANITY 2046, home">HUMANITY <span>2046</span></a>
+    <button class="btn menu-btn" type="button" aria-controls="site-nav" [attr.aria-expanded]="open()" (click)="open.set(!open())">Menu</button>
+    <nav id="site-nav" aria-label="Main" [class.open]="open()">
+      @for (item of items; track item.path) {
+        <a [routerLink]="item.path" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="open.set(false)">{{ item.label }}</a>
+      }
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1"><router-outlet /></main>
+<footer class="site-footer">
+  <div class="container row">
+    <span class="muted">HUMANITY 2046 · MVP frontend</span>
+    <span class="badge" [class.warn]="api.usingMock()" [class.ok]="!api.usingMock()">
+      {{ api.usingMock() ? 'Demo data' : 'Live backend' }}
+    </span>
+  </div>
+</footer>

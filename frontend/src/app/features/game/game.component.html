@@ -1,0 +1,25 @@
+<div class="container">
+  <hm-page-header title="Brick breaker" lead="Clear every brick to earn the Brick master stamp." />
+  <div class="hud row" aria-live="polite">
+    <span class="badge">Score {{ score() }}</span>
+    <span class="badge">Lives {{ lives() }}</span>
+    <span class="badge" [class.ok]="state() === 'won'" [class.warn]="state() === 'lost'">
+      @switch (state()) {
+        @case ('ready') { Ready }
+        @case ('playing') { Playing }
+        @case ('won') { You won }
+        @case ('lost') { Game over }
+      }
+    </span>
+  </div>
+  <canvas #cv width="480" height="320" tabindex="0" role="img"
+          aria-label="Brick breaker playfield. Move the paddle with the arrow keys or pointer. Press space or the Start button to launch the ball."
+          (pointermove)="onPointer($event)" (click)="start()"></canvas>
+  <div class="controls row">
+    <button class="btn primary" type="button" (click)="start()">{{ state() === 'ready' ? 'Launch ball' : 'Play again' }}</button>
+    <button class="btn" type="button" aria-label="Move paddle left" (pointerdown)="hold('left', true)" (pointerup)="hold('left', false)" (pointerleave)="hold('left', false)">◀ Left</button>
+    <button class="btn" type="button" aria-label="Move paddle right" (pointerdown)="hold('right', true)" (pointerup)="hold('right', false)" (pointerleave)="hold('right', false)">Right ▶</button>
+  </div>
+  <p class="muted">Keyboard: focus the playfield, use the left and right arrow keys, and press space to launch.</p>
+  <hm-stamp-earned stampId="game" />
+</div>
