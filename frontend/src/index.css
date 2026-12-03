@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: #f5efe4;
+    background-image:
+      radial-gradient(at 15% 10%, rgba(158, 115, 52, 0.08) 0px, transparent 48%),
+      radial-gradient(at 88% 12%, rgba(46, 90, 80, 0.07) 0px, transparent 45%),
+      radial-gradient(at 50% 95%, rgba(216, 203, 180, 0.28) 0px, transparent 55%);
+    background-attachment: fixed;
+    color: #2b2118;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    letter-spacing: -0.01em;
+  }
+
+  :focus-visible {
+    outline: 3px solid #9e7334;
+    outline-offset: 2px;
+  }
+}
+
+/* Smooth Room Transition */
+@keyframes roomEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.room-transition {
+  animation: roomEnter 0.35s ease-out both;
+}
+
+/* Museum Placard / Cartel */
+.museum-plaque {
+  @apply bg-[#FFFDF8] border border-[#D8CBB4] rounded-xl shadow-plaque relative;
+}
+
+.museum-frame {
+  @apply bg-[#FFFDF8] border-2 border-[#D8CBB4] rounded-2xl shadow-gallery;
+}
+
+.gallery-card {
+  @apply bg-[#FFFDF8]/95 backdrop-blur-sm border border-[#D8CBB4] rounded-2xl shadow-gallery;
+}
+
+/* Accessibility modes controlled by AccessibilityContext */
+.a11y-large-text {
+  font-size: 115%;
+}
+
+.a11y-dyslexia-spacing {
+  letter-spacing: 0.03em;
+  word-spacing: 0.1em;
+  line-height: 1.75;
+}
+
+.a11y-high-contrast body,
+body.a11y-high-contrast {
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+
+.a11y-high-contrast .gallery-card,
+.a11y-high-contrast .museum-plaque,
+.a11y-high-contrast .museum-frame {
+  background-color: #ffffff !important;
+  border-color: #000000 !important;
+  border-width: 2px !important;
+}
+
+.a11y-reduced-motion *,
+.a11y-reduced-motion *::before,
+.a11y-reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+.skip-link {
+  @apply sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-xl focus:bg-[#9E7334] focus:text-white focus:font-semibold focus:shadow-lg;
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}
