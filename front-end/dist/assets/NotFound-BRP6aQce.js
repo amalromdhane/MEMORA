@@ -1,0 +1,1 @@
+import{j as e,L as o}from"./index-C-x3D5R1.js";import{P as r}from"./PageHeader-C2fqZjnF.js";function s(){return e.jsxs("div",{className:"container",children:[e.jsx(r,{title:"Page not found",lead:"This corridor leads nowhere yet."}),e.jsx(o,{className:"btn primary",to:"/",children:"Back to the lobby"})]})}export{s as default};

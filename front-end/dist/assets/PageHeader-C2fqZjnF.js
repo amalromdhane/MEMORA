@@ -1,0 +1,1 @@
+import{j as e}from"./index-C-x3D5R1.js";function c({title:r,lead:s,children:a}){return e.jsxs("header",{className:"ph",children:[e.jsx("h1",{children:r}),s&&e.jsx("p",{className:"lead",children:s}),a]})}export{c as P};

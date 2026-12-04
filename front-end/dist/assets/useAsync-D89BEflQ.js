@@ -1,0 +1,1 @@
+import{r as l}from"./index-C-x3D5R1.js";function o(n,r){const[s,t]=l.useState({data:null,loading:!0});return l.useEffect(()=>{let e=!0;return t(a=>({...a,loading:!0})),n().then(a=>{e&&t({data:a,loading:!1})},()=>{e&&t({data:null,loading:!1})}),()=>{e=!1}},r),s}export{o as u};
